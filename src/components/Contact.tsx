@@ -1,151 +1,157 @@
+import { useRef, useEffect } from "react";
+import { Github, Linkedin, Twitter, Mail, ArrowUpRight } from "lucide-react";
 
-import React, { useState, FormEvent } from "react";
-import { useToast } from "@/hooks/use-toast";
+const socialLinks = [
+  {
+    name: "GitHub",
+    handle: "@Vaibhav007-code",
+    href: "https://github.com/Vaibhav007-code",
+    icon: Github,
+    desc: "Code repositories",
+  },
+  {
+    name: "LinkedIn",
+    handle: "vaibhav-pathak",
+    href: "https://www.linkedin.com/in/vaibhav-pathak-8b8991214/",
+    icon: Linkedin,
+    desc: "Professional network",
+  },
+  {
+    name: "Twitter",
+    handle: "@007Vaibhav_",
+    href: "https://x.com/007Vaibhav_",
+    icon: Twitter,
+    desc: "Thoughts & updates",
+  },
+];
 
-const Contact: React.FC = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const { toast } = useToast();
-  
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-  
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    
-    // In a real application, you'd send this data to a server
-    console.log("Form submitted:", formData);
-    
-    // Show success toast
-    toast({
-      title: "Message sent!",
-      description: "Thanks for reaching out. I'll get back to you soon.",
-    });
-    
-    // Reset form
-    setFormData({ name: "", email: "", message: "" });
-    setIsSubmitting(false);
-  };
-  
+const Contact = () => {
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) e.target.classList.add("visible");
+        }),
+      { threshold: 0.06 }
+    );
+    sectionRef.current?.querySelectorAll(".reveal, .reveal-left, .reveal-scale").forEach((el) =>
+      observer.observe(el)
+    );
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section id="contact" className="py-20 px-6">
-      <div className="container mx-auto max-w-6xl">
-        <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center text-gradient">Get in Touch</h2>
-        <p className="text-center text-white/70 mb-12 max-w-2xl mx-auto">
-          Have a project in mind or want to collaborate? Feel free to reach out and let's discuss how we can work together.
+    <section
+      id="contact"
+      ref={sectionRef}
+      className="relative section-pad bg-[#040404] border-t border-white/[0.04] overflow-hidden"
+    >
+      {/* Ambient blobs */}
+      <div className="absolute top-0 left-1/3 w-[500px] h-[500px] bg-primary/5 blur-[130px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-[300px] h-[300px] bg-primary/3 blur-[100px] rounded-full pointer-events-none" />
+
+      <div className="mx-auto max-w-7xl container-pad">
+        {/* Section label */}
+        <div className="flex items-center gap-4 mb-12 md:mb-20 reveal">
+          <div className="accent-line w-10 flex-shrink-0" />
+          <span className="font-mono-custom text-[10px] uppercase tracking-[0.5em] text-primary/60">
+            05 — Contact
+          </span>
+        </div>
+
+        {/* Large CTA headline */}
+        <div className="mb-12 md:mb-20">
+          <h2 className="text-display font-display uppercase font-bold leading-none reveal">
+            <span className="block text-white">Let's Build</span>
+            <span className="block text-outline">Something</span>
+            <span className="block text-primary">Together.</span>
+          </h2>
+        </div>
+
+        {/* Description */}
+        <p className="text-white/35 text-sm md:text-base leading-relaxed max-w-md mb-10 md:mb-16 reveal" style={{ transitionDelay: "100ms" }}>
+          Whether you have a project idea, a job opportunity, or just want to collaborate —
+          I'd love to hear from you. My inbox is always open.
         </p>
-        
-        <div className="grid md:grid-cols-2 gap-12">
-          <div className="glass-panel p-8 animate-fade-in">
-            <h3 className="text-2xl font-semibold mb-6 text-white">Contact Info</h3>
-            
-            <div className="space-y-6">
-              <div>
-                <h4 className="text-lg font-medium mb-2 text-white/90">Email</h4>
-                <a 
-                  href="mailto:pathakvaibhav755@gmail.com"
-                  className="text-electric-blue hover:underline"
-                >
-                  pathakvaibhav755@gmail.com
-                </a>
-              </div>
-              
-              <div>
-                <h4 className="text-lg font-medium mb-2 text-white/90">Social</h4>
-                <div className="space-y-2">
-                  <p>
-                    <a 
-                      href="https://linkedin.com/in/vaibhav-pathak-8b8991214"
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="text-white/70 hover:text-white transition-colors"
-                    >
-                      LinkedIn
-                    </a>
-                  </p>
-                  <p>
-                    <a 
-                      href="https://github.com"
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="text-white/70 hover:text-white transition-colors"
-                    >
-                      Github
-                    </a>
-                  </p>
-                </div>
-              </div>
+
+        {/* Email CTA */}
+        <div className="reveal mb-14 md:mb-20" style={{ transitionDelay: "150ms" }}>
+          <span className="font-mono-custom text-[9px] uppercase tracking-[0.5em] text-white/20 block mb-4">
+            Direct Line
+          </span>
+          <a
+            href="mailto:pathakvaibhav755@gmail.com"
+            className="group flex items-start md:items-center gap-4 flex-col sm:flex-row"
+          >
+            <div className="w-12 h-12 bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-[#040404] transition-all duration-400 flex-shrink-0">
+              <Mail size={20} />
             </div>
-          </div>
-          
-          <div className="animate-fade-in" style={{ animationDelay: "0.3s" }}>
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div>
-                <label htmlFor="name" className="block text-white/80 mb-2">
-                  Name
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 bg-dark-light border border-white/10 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-electric-blue/50"
-                />
-              </div>
-              
-              <div>
-                <label htmlFor="email" className="block text-white/80 mb-2">
-                  Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 bg-dark-light border border-white/10 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-electric-blue/50"
-                />
-              </div>
-              
-              <div>
-                <label htmlFor="message" className="block text-white/80 mb-2">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  rows={5}
-                  className="w-full px-4 py-3 bg-dark-light border border-white/10 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-electric-blue/50 resize-none"
-                />
-              </div>
-              
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className={`w-full px-6 py-3 bg-electric-blue text-white rounded-lg hover-scale shadow-lg shadow-electric-blue/20 transition-all ${
-                  isSubmitting ? "opacity-70 cursor-not-allowed" : ""
-                }`}
+            <span className="font-display font-bold text-xl sm:text-3xl md:text-4xl xl:text-5xl text-white group-hover:text-primary transition-colors duration-400 tracking-tight uppercase break-all sm:break-normal leading-tight">
+              pathakvaibhav755@gmail.com
+            </span>
+            <ArrowUpRight
+              size={28}
+              className="text-primary/30 group-hover:text-primary group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300 flex-shrink-0 hidden md:block"
+            />
+          </a>
+        </div>
+
+        {/* Divider */}
+        <div className="h-[1px] bg-gradient-to-r from-primary/20 via-white/5 to-transparent mb-12 md:mb-16 reveal" style={{ transitionDelay: "200ms" }} />
+
+        {/* Social links grid */}
+        <div className="flex flex-col gap-6">
+          <span className="font-mono-custom text-[9px] uppercase tracking-[0.5em] text-white/20 reveal" style={{ transitionDelay: "220ms" }}>
+            Social Channels
+          </span>
+
+          {/* Mobile: vertical list / Desktop: horizontal row */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-4">
+            {socialLinks.map(({ name, handle, href, icon: Icon, desc }, idx) => (
+              <a
+                key={name}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="reveal group glass-hover border border-white/[0.06] p-5 md:p-6 flex items-center gap-4 md:flex-col md:items-start"
+                style={{ transitionDelay: `${240 + idx * 60}ms` }}
               >
-                {isSubmitting ? "Sending..." : "Send Message"}
-              </button>
-            </form>
+                <div className="w-10 h-10 border border-white/8 flex items-center justify-center text-white/30 group-hover:border-primary/40 group-hover:text-primary transition-all duration-300 flex-shrink-0">
+                  <Icon size={18} strokeWidth={1.5} />
+                </div>
+                <div className="flex flex-col gap-0.5 flex-1 md:flex-none">
+                  <span className="font-mono-custom text-[9px] uppercase tracking-widest text-white/20">
+                    {desc}
+                  </span>
+                  <span className="font-display font-bold text-sm uppercase text-white group-hover:text-primary transition-colors duration-300">
+                    {name}
+                  </span>
+                  <span className="font-mono-custom text-[10px] text-white/30 group-hover:text-primary/60 transition-colors hidden md:block">
+                    {handle}
+                  </span>
+                </div>
+                <ArrowUpRight
+                  size={16}
+                  className="text-white/15 group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 ml-auto md:ml-0 md:mt-auto flex-shrink-0"
+                />
+              </a>
+            ))}
           </div>
+        </div>
+
+        {/* Location info */}
+        <div className="mt-14 md:mt-20 flex flex-col md:flex-row md:items-center md:justify-between gap-4 pt-10 border-t border-white/[0.04] reveal" style={{ transitionDelay: "360ms" }}>
+          <div className="flex items-center gap-3">
+            <div className="pulse-dot" />
+            <span className="font-mono-custom text-[10px] uppercase tracking-[0.4em] text-white/20">
+              India · IST (UTC+5:30) · Open to Remote
+            </span>
+          </div>
+          <span className="font-mono-custom text-[9px] uppercase tracking-widest text-white/10">
+            © 2026 Vaibhav Pathak
+          </span>
         </div>
       </div>
     </section>

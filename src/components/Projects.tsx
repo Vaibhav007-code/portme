@@ -1,130 +1,232 @@
+import { useRef, useEffect, useState } from "react";
+import { ArrowUpRight, Github } from "lucide-react";
 
-import React, { useRef, useEffect } from "react";
-import ProjectCard from "./ProjectCard";
-import { Linkedin, Twitter, Github } from "lucide-react";
-
-// Hardcoded projects data
-const projects = [
+const projectData = [
   {
-    id: "1",
-    title: "Collaborative Resource Academic Platform (CRAP)",
-    description: "Developed a study platform using HTML, CSS, JS, SQLite, Node.js that helps students collaborate on academic resources.",
-    technologies: ["HTML", "CSS", "JavaScript", "SQLite", "Node.js"],
-    imageUrl: "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&w=800&q=80",
-    liveUrl: "https://crap-for-you.onrender.com",
-    featured: true
+    id: "01",
+    title: "Project CRAP",
+    category: "Academic / EdTech",
+    description:
+      "A comprehensive academic resource platform designed for students, featuring structured content, real-time collaboration, and a clean interface for sharing notes and resources.",
+    tech: ["Node.js", "SQLite", "React"],
+    link: "https://crap-for-you.onrender.com",
+    color: "#3b82f6",
+    featured: true,
   },
   {
-    id: "2",
-    title: "Dabria - Digital Diary",
-    description: "Created a secure digital diary using React, Node.js, and SQLite with end-to-end encryption for privacy.",
-    technologies: ["React", "Node.js", "SQLite"],
-    imageUrl: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80",
-    liveUrl: "https://journal-dabria.vercel.app",
-    featured: true
+    id: "02",
+    title: "Dabria",
+    category: "Digital Product",
+    description:
+      "A personal digital journal with audio recording capabilities, rich text support, and an immersive dark-mode interface built for reflection and creativity.",
+    tech: ["React", "Express", "SQLite"],
+    link: "https://journal-dabria.vercel.app",
+    color: "#8b5cf6",
+    featured: false,
   },
   {
-    id: "3",
-    title: "Portfolio Website",
-    description: "Personal portfolio website built with React and Tailwind CSS featuring light and dark mode.",
-    technologies: ["React", "TypeScript", "Tailwind CSS"],
-    imageUrl: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
-    liveUrl: "#",
-    featured: true
-  }
+    id: "03",
+    title: "CodeFuse",
+    category: "Developer Tool",
+    description:
+      "An AI-powered developer tool that helps engineers write, understand, and refactor code using natural language. Integrated with Supabase for persistent sessions.",
+    tech: ["Next.js", "OpenAI", "Supabase"],
+    link: "https://codefuse-nine.vercel.app/",
+    color: "#10b981",
+    featured: false,
+  },
 ];
 
-const Projects: React.FC = () => {
-  const projectsRef = useRef<HTMLDivElement>(null);
-  
+const Projects = () => {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+
   useEffect(() => {
-    if (!projectsRef.current) return;
-    
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in-view');
-          }
-        });
-      },
-      { threshold: 0.1 }
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) e.target.classList.add("visible");
+        }),
+      { threshold: 0.06 }
     );
-    
-    const projectElements = projectsRef.current.querySelectorAll('.project-card');
-    projectElements.forEach(el => observer.observe(el));
-    
-    return () => {
-      projectElements.forEach(el => observer.unobserve(el));
-    };
+    sectionRef.current?.querySelectorAll(".reveal, .reveal-left, .reveal-scale").forEach((el) =>
+      observer.observe(el)
+    );
+    return () => observer.disconnect();
   }, []);
-  
+
   return (
-    <section id="projects" className="py-28 px-6 bg-gradient-to-b from-background to-background/50 relative overflow-hidden">
-      {/* Background decorations */}
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-        <div className="absolute w-64 h-64 rounded-full bg-primary/5 blur-3xl -top-32 -left-20 dark:bg-primary/10"></div>
-        <div className="absolute w-96 h-96 rounded-full bg-secondary/5 blur-3xl -bottom-40 -right-32 dark:bg-secondary/10"></div>
-      </div>
-      
-      <div className="container mx-auto max-w-6xl">
-        <h2 className="text-3xl md:text-4xl font-bold mb-6 text-center bg-gradient-to-r from-primary via-primary/80 to-secondary bg-clip-text text-transparent">Projects</h2>
-        <p className="text-center text-foreground/70 mb-16 max-w-2xl mx-auto">
-          Explore my latest work and projects. Each one represents a unique challenge and solution.
-        </p>
-        
-        <div 
-          ref={projectsRef} 
-          className="grid gap-16 md:grid-cols-2 lg:grid-cols-3"
-        >
-          {projects.length > 0 ? (
-            projects.map((project, index) => (
-              <div 
-                key={project.id} 
-                className="project-card transform transition-all duration-700 opacity-0 translate-y-12"
-                style={{ transitionDelay: `${index * 150}ms` }}
-              >
-                <ProjectCard project={project} index={index} />
-              </div>
-            ))
-          ) : (
-            <div className="col-span-3 text-center py-16">
-              <p className="text-foreground/50 text-lg">No projects added yet.</p>
-            </div>
-          )}
+    <section
+      id="projects"
+      ref={sectionRef}
+      className="relative section-pad bg-[#060606] border-t border-white/[0.04] overflow-hidden"
+    >
+      {/* Ambient */}
+      <div className="absolute bottom-0 right-1/4 w-[600px] h-[400px] bg-primary/3 blur-[130px] rounded-full pointer-events-none" />
+
+      <div className="mx-auto max-w-7xl container-pad">
+        {/* Section label */}
+        <div className="flex items-center gap-4 mb-12 md:mb-20 reveal">
+          <div className="accent-line w-10 flex-shrink-0" />
+          <span className="font-mono-custom text-[10px] uppercase tracking-[0.5em] text-primary/60">
+            04 — Projects
+          </span>
         </div>
-        
-        <div className="text-center mt-20">
-          <p className="text-foreground/70 mb-6">Looking to collaborate on a project?</p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <a 
-              href="https://linkedin.com/in/vaibhav-pathak-8b8991214"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-background border border-border rounded-full hover:bg-primary/10 transition-all duration-300 hover:border-primary/50 group"
+
+        {/* Headline */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
+          <h2 className="text-display font-display uppercase font-bold leading-none reveal">
+            <span className="block text-white">Selected</span>
+            <span className="block text-outline">Work</span>
+          </h2>
+          <a
+            href="https://github.com/Vaibhav007-code"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="reveal flex items-center gap-2 text-white/30 hover:text-primary text-[11px] font-mono-custom uppercase tracking-[0.3em] transition-colors self-start md:self-end"
+            style={{ transitionDelay: "100ms" }}
+          >
+            <Github size={14} />
+            View All on GitHub
+          </a>
+        </div>
+
+        {/* === MOBILE: Card stack === */}
+        <div className="md:hidden flex flex-col gap-5">
+          {projectData.map((project, idx) => (
+            <div
+              key={project.id}
+              className="reveal group glass border border-white/[0.06] overflow-hidden w-full min-w-0"
+              style={{ transitionDelay: `${idx * 80}ms` }}
             >
-              <Linkedin className="text-primary group-hover:scale-110 transition-transform duration-300" size={18} />
-              <span className="text-foreground/90 group-hover:text-foreground transition-colors duration-300">Connect on LinkedIn</span>
-            </a>
-            <a 
-              href="https://github.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-background border border-border rounded-full hover:bg-primary/10 transition-all duration-300 hover:border-primary/50 group"
+              {/* Card top bar */}
+              <div
+                className="h-1 w-full transition-all duration-500"
+                style={{ background: `linear-gradient(to right, ${project.color}, transparent)` }}
+              />
+
+              <div className="p-6 flex flex-col gap-5">
+                {/* Header */}
+                <div className="flex items-start justify-between gap-3 min-w-0">
+                  <div className="flex flex-col gap-1 min-w-0 flex-1">
+                    <span className="font-mono-custom text-[9px] uppercase tracking-[0.4em] text-primary/50 truncate">
+                      {project.id} — {project.category}
+                    </span>
+                    <h3 className="font-display text-xl sm:text-2xl uppercase font-bold text-white leading-tight break-words">
+                      {project.title}
+                    </h3>
+                  </div>
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-shrink-0 w-10 h-10 border border-white/10 flex items-center justify-center text-white/40 hover:bg-primary hover:border-primary hover:text-[#040404] transition-all duration-300"
+                  >
+                    <ArrowUpRight size={16} />
+                  </a>
+                </div>
+
+                {/* Description */}
+                <p className="text-[13px] text-white/35 leading-relaxed">{project.description}</p>
+
+                {/* Tech stack */}
+                <div className="flex flex-wrap gap-2">
+                  {project.tech.map((t) => (
+                    <span key={t} className="tag">{t}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* === DESKTOP: Kinetic list === */}
+        <div className="hidden md:flex flex-col">
+          {projectData.map((project, idx) => (
+            <div
+              key={project.id}
+              className="reveal group relative border-b border-white/[0.05] py-10 xl:py-14 overflow-hidden cursor-default transition-all duration-500"
+              style={{ transitionDelay: `${idx * 80}ms` }}
+              onMouseEnter={() => setHoveredId(project.id)}
+              onMouseLeave={() => setHoveredId(null)}
             >
-              <Github className="text-primary group-hover:scale-110 transition-transform duration-300" size={18} />
-              <span className="text-foreground/90 group-hover:text-foreground transition-colors duration-300">Follow on GitHub</span>
-            </a>
-            <a 
-              href="https://x.com/007Vaibhav_"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-background border border-border rounded-full hover:bg-primary/10 transition-all duration-300 hover:border-primary/50 group"
-            >
-              <Twitter className="text-primary group-hover:scale-110 transition-transform duration-300" size={18} />
-              <span className="text-foreground/90 group-hover:text-foreground transition-colors duration-300">Follow on Twitter</span>
-            </a>
-          </div>
+              {/* Hover background slide */}
+              <div
+                className="absolute inset-0 bg-white/[0.015] transition-all duration-500 origin-left"
+                style={{ transform: hoveredId === project.id ? "scaleX(1)" : "scaleX(0)" }}
+              />
+
+              {/* Color accent bar on left */}
+              <div
+                className="absolute left-0 top-0 bottom-0 w-[2px] transition-all duration-500"
+                style={{
+                  background: project.color,
+                  opacity: hoveredId === project.id ? 1 : 0.15,
+                }}
+              />
+
+              <div className="relative z-10 flex items-center gap-8 xl:gap-16 pl-6 xl:pl-10">
+                {/* Number */}
+                <span
+                  className="font-mono-custom text-4xl xl:text-5xl font-bold transition-colors duration-500 flex-shrink-0"
+                  style={{ color: hoveredId === project.id ? project.color : "rgba(255,255,255,0.08)" }}
+                >
+                  {project.id}
+                </span>
+
+                {/* Info */}
+                <div className="flex-1 flex flex-col gap-2 min-w-0">
+                  <span className="font-mono-custom text-[10px] uppercase tracking-[0.4em] text-white/25 group-hover:text-primary/50 transition-colors">
+                    {project.category}
+                  </span>
+                  <h3
+                    className="font-display text-4xl xl:text-6xl uppercase font-bold text-white leading-none tracking-tight group-hover:translate-x-2 transition-transform duration-500 truncate"
+                  >
+                    {project.title}
+                  </h3>
+
+                  {/* Description appears on hover */}
+                  <p
+                    className="text-sm text-white/30 leading-relaxed max-w-lg transition-all duration-500 overflow-hidden"
+                    style={{
+                      maxHeight: hoveredId === project.id ? "80px" : "0px",
+                      opacity: hoveredId === project.id ? 1 : 0,
+                      marginTop: hoveredId === project.id ? "8px" : "0px",
+                    }}
+                  >
+                    {project.description}
+                  </p>
+                </div>
+
+                {/* Tech + Link */}
+                <div className="flex-shrink-0 flex flex-col items-end gap-6">
+                  <div className="flex flex-wrap gap-2 justify-end">
+                    {project.tech.map((t) => (
+                      <span key={t} className="tag">{t}</span>
+                    ))}
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <a
+                      href="https://github.com/Vaibhav007-code"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-white/20 hover:text-white/60 transition-colors"
+                    >
+                      <Github size={20} strokeWidth={1.5} />
+                    </a>
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-14 h-14 xl:w-16 xl:h-16 border border-white/10 flex items-center justify-center text-white/40 hover:bg-primary hover:border-primary hover:text-[#040404] transition-all duration-300 group/btn"
+                    >
+                      <ArrowUpRight size={22} className="group-hover/btn:rotate-12 transition-transform" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
